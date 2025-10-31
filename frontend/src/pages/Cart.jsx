@@ -1,9 +1,6 @@
 import { Link } from "react-router-dom";
 import {useState} from 'react';
 import axios from 'axios';
-import {loadStripe} from '@stripe/stripe-js'
-
-const stripePromise=loadStripe(import.meta.env.VITE_PUBLISHABLE_KEY);
 
 const CartPage = ({ cartItems }) => {
   const total = cartItems.reduce((sum, item) => sum + (item.product.price*item.quantity), 0);
@@ -49,27 +46,24 @@ const CartPage = ({ cartItems }) => {
           {cartItems.map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between border-b pb-3"
+              className="flex items-center justify-between  pb-3"
             >
               <div className="flex items-center gap-3">
-                <img
-                  src={item.product.image}
-                  alt={item.product.name}
-                  className="w-16 h-16 rounded-md object-cover"
-                />
-                <div>
-                  <h2 className="font-semibold">{item.product.name}</h2>
-                  <p className="text-gray-600">${item.product.price}</p>
-                  <p className="text-gray-600">{item.quantity}</p>
+                <div className="flex-1">
+                  <h2 className="font-semibold text-lg">{item.product.name}</h2>
+                  <div className="flex items-center gap-4 mt-1">
+                    <p className="text-cyan-600 font-bold">${item.product.price}</p>
+                    <p className="text-gray-600">Quantity: {item.quantity}</p>
+                  </div>
                 </div>
               </div>
             </div>
           ))}
 
-          <div className="flex justify-between items-center border-t pt-4 mt-6">
+          <div >
             <h2 className="text-xl font-bold">Total: ${total}</h2>
 
-            <div style={{ marginTop: 8 }}>
+            <div >
         <input type="email" placeholder="Email for receipt" value={email}
                onChange={e => setEmail(e.target.value)} style={{ width: '100%', marginBottom: 8 }} />
         <button className="btn" onClick={checkout}>Proceed to Checkout</button>

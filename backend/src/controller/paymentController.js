@@ -13,7 +13,7 @@ export const createCheckoutSession = async (req, res) => {
       price_data: {
         currency: 'usd',
         product_data: { name: item.product.name },
-        unit_amount: item.product.price * 100,
+        unit_amount: Math.round(item.product.price) * 100,
       },
       quantity: item.quantity,
     }));
@@ -23,7 +23,7 @@ export const createCheckoutSession = async (req, res) => {
       customer_email: email,
       line_items,
       mode: 'payment',
-      success_url: `${process.env.FRONTEND_URL}/success?session_id=${checkout_SESSION_ID}`,
+      success_url: `${process.env.FRONTEND_URL}/success`,
       cancel_url: `${process.env.FRONTEND_URL}/failure`,
     });
 

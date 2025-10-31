@@ -32,16 +32,12 @@ function App() {
     setCardCount(cartCount+1);
   }
 
-  const handleCheckout=()=>{
-
-  }
-
   return (
     <>
       <Navbar cartCount={cartCount} onCartClick={onCartClick} />
       <Routes>
         <Route path='/' element={<Home addToCart={addToCart} />} />
-        <Route path='/cart' element={<Cart cartItems={cart} handleCheckout={handleCheckout}  />} />
+        <Route path='/cart' element={<Cart cartItems={cart}   />} />
         <Route path='/success' element={<Success />} />
         <Route path='/failure' element={<Failure />} />
       </Routes>
